@@ -2,7 +2,7 @@
 
 Every morning the store owner gets one Telegram post with yesterday's numbers, the top products and a warning if something looks wrong. If the data itself is broken, an alert arrives instead of silence. No dashboards to open, no spreadsheets to check.
 
-**Live demo:** subscribe to [@daily_sales_demo](https://t.me/daily_sales_demo). A bot posts a fresh report there every morning, around 7–8 am Israel time, using synthetic data that rotates through normal days, problems and good days.
+**Live demo:** subscribe to [@sales_demo](https://t.me/sales_demo). A bot posts a fresh report there every morning, around 7–8 am Israel time, using synthetic data that rotates through normal days, problems and good days.
 
 ![Report example](docs/cover.png)
 
