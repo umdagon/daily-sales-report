@@ -2,7 +2,7 @@ name: Daily sales report
 
 on:
   schedule:
-    - cron: "0 5 * * *"   # 05:00 UTC = 07:00 in Israel in winter, 08:00 in summer
+    - cron: "0 5 * * *"   # every day at 05:00 UTC
   workflow_dispatch:       # manual run from the Actions tab
     inputs:
       scenario:
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  REPORT_TZ: Asia/Jerusalem   # "yesterday" is calculated in the store's time zone
+  REPORT_TZ: UTC   # the store's time zone, e.g. Europe/Berlin: "yesterday" is calculated in it
 
 jobs:
   report:

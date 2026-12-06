@@ -98,7 +98,7 @@ def load_config() -> Config:
     dayfirst_raw = os.getenv("DATE_DAYFIRST", "").strip().lower()
     if dayfirst_raw and dayfirst_raw not in ("1", "0", "true", "false", "yes", "no"):
         raise ConfigError("DATE_DAYFIRST must be true or false")
-    # Default follows the language: Russian and Israeli sheets write 06.11.2026 for 6 November
+    # Default follows the language: Russian and Hebrew sheets usually write 06.11.2026 for 6 November
     date_dayfirst = dayfirst_raw in ("1", "true", "yes") if dayfirst_raw else lang in ("ru", "he")
 
     return Config(

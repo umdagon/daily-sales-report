@@ -237,7 +237,7 @@ def test_failure_alert_goes_to_telegram(monkeypatch, tmp_path):
     assert (tmp_path / "output" / dr.ALERT_MARKER).exists()
 
 
-# ---------------------------------------------------------------- findings of the independent review
+# ---------------------------------------------------------------- messy real-world data
 def test_mixed_and_day_first_dates():
     raw = ["2026-11-06 23:30:00", "2026-11-07", "2026-11-08T10:00:00Z", "09.11.2026", "13.11.2026"]
     df = orders([(i, d, "Mug", "Kitchen", 10.0) for i, d in enumerate(raw)])
@@ -250,7 +250,7 @@ def test_mixed_and_day_first_dates():
 def test_mixed_offsets_use_store_time_zone():
     df = orders([(1, "2026-11-01T23:30:00+00:00", "Mug", "Kitchen", 10.0),
                  (2, "2026-11-10T10:00:00+03:00", "Mug", "Kitchen", 10.0)])
-    clean, _ = dr.clean_orders(df, tz="Asia/Jerusalem")
+    clean, _ = dr.clean_orders(df, tz="Europe/Berlin")
     assert [d.isoformat() for d in clean["order_date"]] == ["2026-11-02", "2026-11-10"]
 
 
@@ -339,7 +339,7 @@ def test_caption_length_counts_emoji_as_two():
     assert telegram.visible_length("📊 <b>a</b>") == 4
 
 
-# ---------------------------------------------------------------- second review round
+# ---------------------------------------------------------------- more formats and sanitising
 @pytest.mark.parametrize("raw,expected", [("(15)", -15.0), ("15-", -15.0), ("1e3", 1000.0),
                                           ("CR 5", None), ("1.234.567", 1234567.0), ("USD 20", 20.0)])
 def test_more_number_formats(raw, expected):

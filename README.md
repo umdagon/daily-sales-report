@@ -2,7 +2,7 @@
 
 Every morning the store owner gets one Telegram post with yesterday's numbers, the top products and a warning if something looks wrong. If the data itself is broken, an alert arrives instead of silence. No dashboards to open, no spreadsheets to check.
 
-**Live demo:** subscribe to [@sales_demo](https://t.me/sales_demo). A bot posts a fresh report there every morning, around 7–8 am Israel time, using synthetic data that rotates through normal days, problems and good days.
+**Live demo:** subscribe to [@sales_demo](https://t.me/sales_demo). A bot posts a fresh report there every morning (about 05:00 UTC), using synthetic data that rotates through normal days, problems and good days.
 
 ![Report example](docs/cover.png)
 
@@ -53,7 +53,7 @@ Generated with `python tools/render_examples.py` (needs Edge or Chrome for the p
 | No orders at all (site down) | [02-outage](docs/examples/02-outage/post.png) |
 | Record day, a product goes viral | [03-spike](docs/examples/03-spike/post.png) |
 | Sunday with the weekly summary, in Russian | [04-weekly-summary-ru](docs/examples/04-weekly-summary-ru/post.png) |
-| Broken and duplicate rows, in Hebrew with ₪ (the skipped rows also make *Office* look low, and the post says the numbers may be understated) | [05-bad-data-he](docs/examples/05-bad-data-he/post.png) |
+| Broken and duplicate rows, in Hebrew with ₪ | [05-bad-data-he](docs/examples/05-bad-data-he/post.png) |
 | The sheet lost its columns: alert instead of a report | [06-data-source-error](docs/examples/06-data-source-error/post.png) |
 
 ## How it works
