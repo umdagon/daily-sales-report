@@ -1,0 +1,66 @@
+name: Daily sales report
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # 05:00 UTC = 07:00 in Israel in winter, 08:00 in summer
+  workflow_dispatch:       # manual run from the Actions tab
+    inputs:
+      scenario:
+        description: "Demo scenario for yesterday"
+        type: choice
+        default: auto
+        options: [auto, normal, category-drop, outage, spike, bad-data]
+
+# Least privilege: the job only needs to read the repository
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+
+env:
+  REPORT_TZ: Asia/Jerusalem   # "yesterday" is calculated in the store's time zone
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to commit SHAs so a moved tag cannot change what runs with our secrets
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      # Exact versions with hashes: a tampered package cannot be installed next to the token
+      - run: pip install --require-hashes -r requirements.txt
+
+      # Demo only: fresh synthetic data so the report always has "yesterday".
+      # For a real store, delete this step and set DATA_SOURCE (below) to the store's sheet.
+      - name: Generate demo data
+        env:
+          SCENARIO: ${{ inputs.scenario }}   # passed via env, never interpolated into the script
+        run: python src/generate_data.py --scenario "${SCENARIO:-auto}"
+
+      - name: Build and send the report
+        run: python src/daily_report.py
+        env:
+          DATA_SOURCE: data/orders.csv       # real store: ${{ secrets.DATA_SOURCE }}
+          DEMO_MODE: "true"                  # adds "synthetic data" to every post
+          REPORT_LANG: ${{ vars.REPORT_LANG || 'en' }}
+          CURRENCY: ${{ vars.CURRENCY || '$' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+
+      - name: Alert in Telegram if anything above failed
+        if: failure()
+        run: python src/notify_failure.py
+        env:
+          REPORT_LANG: ${{ vars.REPORT_LANG || 'en' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}

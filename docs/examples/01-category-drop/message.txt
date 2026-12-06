@@ -1,0 +1,18 @@
+📊 Daily sales report · Sat, 05 Dec 2026
+
+Revenue: $1,513  ▼ -27%
+Orders: 25  ▼ -22%
+Avg order: $60.53  ▼ -7%
+vs same day last week
+Units sold: 76
+Sold with a discount: 46% of revenue
+
+🏆 Top products
+1. French Press — $312
+2. Olive Oil Dispenser — $297
+3. Desk Organizer — $226
+
+⚠️ Needs attention
+• Home Textile: $0 vs usual $855 (-100%). Check stock, prices or product pages
+
+Demo · synthetic data

@@ -1,0 +1,5 @@
+⚠️ Daily sales report for Sat, 05 Dec 2026 could not be built
+
+Missing columns in the order sheet: order_date, revenue
+
+Fix the data source and re-run the workflow from the Actions tab.
